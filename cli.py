@@ -4,12 +4,14 @@ import argparse
 TASKS_DB = 'tasks.json'
 
 def load_tasks():
-    
-    with open(TASKS_DB, 'r') as f:
-        tasks = json.load(f)
-        if tasks is None:
-            return []
-        return tasks
+    try:
+        with open(TASKS_DB, 'r') as f:
+            tasks = json.load(f)
+            if tasks is None:
+                return []
+            return tasks
+    except FileNotFoundError:
+        return [] # opening with w will create a new file
 
 def save_tasks(tasks: list):
     with open(TASKS_DB, 'w') as f:
@@ -24,7 +26,7 @@ def add(description: str = ""):
     tasks = load_tasks()
 
     tasks.append({
-        "id": max([task['id'] for task in tasks]) + 1,
+        "id": max([task['id'] for task in tasks], default=0) + 1,
         "description": description,
         "done": False
     })
