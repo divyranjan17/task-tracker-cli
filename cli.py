@@ -18,12 +18,20 @@ def save_tasks(tasks: list):
     with open(TASKS_DB, 'w') as f:
         json.dump(tasks, f)
 
-def add(description: str = ""):
+def add(description: str):
     """
     Add a task with 
     Args:
         description (str): _description_
     """
+    # validate if description is a valid string and trim whitespaces at beginning and end
+    if not isinstance(description, str):
+        raise TypeError('Description must be a string')
+    
+    description = description.strip()
+    if not description:
+        raise ValueError('Description cannot be empty')
+    
     tasks = load_tasks()
     now = datetime.now(timezone.utc).isoformat()
 
@@ -41,7 +49,9 @@ def add(description: str = ""):
 parser = argparse.ArgumentParser(description='simple task manager in cli')
 parser.add_argument("action")
 parser.add_argument("task_description")
-args = parser.parse_args()
 
-if args.action == 'add':
-    add(args.task_description)
+if __name__ == "__main__":
+    args = parser.parse_args()
+
+    if args.action == "add":
+        add(args.task_description)
