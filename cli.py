@@ -1,5 +1,6 @@
 import json
 import argparse
+from datetime import datetime, timezone
 
 TASKS_DB = 'tasks.json'
 
@@ -24,12 +25,14 @@ def add(description: str = ""):
         description (str): _description_
     """
     tasks = load_tasks()
+    now = datetime.now(timezone.utc).isoformat()
 
     tasks.append({
         "id": max([task['id'] for task in tasks], default=0) + 1,
         "description": description,
         "status": "todo", # move this to an enum
-        "done": False
+        "createdAt": now,
+        "updatedAt": now
     })
 
     save_tasks(tasks)
