@@ -1,0 +1,24 @@
+[
+    {
+        "id": 1,
+        "description": "roll a joint",
+        "done": false
+    },
+    {
+        "id": 4,
+        "description": "make a drink",
+        "done": false
+    },
+    {
+        "id": 5,
+        "description": "smoke and drink",
+        "done": false
+    },
+    {
+        "id": 6,
+        "description": "bring minty jamun",
+        "status": "todo",
+        "createdAt": "2026-12-03T06:15:03.299835+00:00",
+        "updatedAt": "2026-12-03T06:15:03.299835+00:00"
+    }
+]
