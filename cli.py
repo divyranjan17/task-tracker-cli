@@ -28,6 +28,7 @@ def add(description: str = ""):
     tasks.append({
         "id": max([task['id'] for task in tasks], default=0) + 1,
         "description": description,
+        "status": "todo", # move this to an enum
         "done": False
     })
 
